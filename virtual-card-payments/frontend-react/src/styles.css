@@ -1,0 +1,9 @@
+body { font-family: system-ui, Arial, sans-serif; margin: 0; background: #f7f7f7; }
+.container { max-width: 980px; margin: 0 auto; padding: 24px; }
+.card { background: white; border-radius: 12px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.row { display:flex; gap: 12px; flex-wrap: wrap; }
+input, select { padding: 10px; border-radius: 10px; border: 1px solid #ddd; width: 100%; }
+button { padding: 10px 12px; border-radius: 10px; border: 0; background: #111; color: #fff; cursor: pointer; }
+button.secondary { background: #444; }
+small { color: #666; }
+a { color: #111; }

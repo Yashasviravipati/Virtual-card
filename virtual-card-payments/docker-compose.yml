@@ -1,0 +1,29 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: vcp_mysql
+    environment:
+      MYSQL_DATABASE: vcp
+      MYSQL_USER: vcp_user
+      MYSQL_PASSWORD: vcp_pass
+      MYSQL_ROOT_PASSWORD: rootpass
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./infra/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    command: ["--default-authentication-plugin=mysql_native_password"]
+  backend:
+    build: ./backend
+    container_name: vcp_backend
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: vcp
+      DB_USER: vcp_user
+      DB_PASSWORD: vcp_pass
+      JWT_SECRET: "change-me-in-real-life-please-very-long-secret"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql
